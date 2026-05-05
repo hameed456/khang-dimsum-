@@ -32,17 +32,9 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[90vh] min-h-[600px] flex items-center justify-center overflow-hidden bg-foreground">
         <div className="absolute inset-0 z-0">
-          <video 
-            autoPlay 
-            loop 
-            muted 
-            playsInline
-            className="w-full h-full object-cover opacity-60"
-          >
-            <source src="/assets/Screenrecorder-2026-04-27-22-37-17-162_1777895569511.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-foreground/40 via-foreground/60 to-foreground/90"></div>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.8)_100%)]"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-foreground via-foreground/95 to-primary/30"></div>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.7)_100%)]"></div>
+          <div className="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/chinese-pattern.png')]"></div>
         </div>
 
         {/* Floating Lanterns */}
