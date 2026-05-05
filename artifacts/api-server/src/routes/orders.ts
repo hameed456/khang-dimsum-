@@ -68,7 +68,7 @@ router.post("/", async (req, res) => {
       }))
     ).returning();
 
-    res.status(201).json({
+    return res.status(201).json({
       ...order,
       subtotal: Number(order.subtotal),
       tax: Number(order.tax),
@@ -78,7 +78,7 @@ router.post("/", async (req, res) => {
     });
   } catch (err) {
     req.log.error({ err }, "Failed to create order");
-    res.status(500).json({ error: "Internal server error" });
+    return res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -94,7 +94,7 @@ router.get("/track/:orderId", async (req, res) => {
     const order = orders[0];
     const items = await db.select().from(orderItemsTable).where(eq(orderItemsTable.orderId, order.id));
 
-    res.json({
+    return res.json({
       ...order,
       subtotal: Number(order.subtotal),
       tax: Number(order.tax),
@@ -104,7 +104,7 @@ router.get("/track/:orderId", async (req, res) => {
     });
   } catch (err) {
     req.log.error({ err }, "Failed to track order");
-    res.status(500).json({ error: "Internal server error" });
+    return res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -120,7 +120,7 @@ router.get("/:id", async (req, res) => {
     const order = orders[0];
     const items = await db.select().from(orderItemsTable).where(eq(orderItemsTable.orderId, order.id));
 
-    res.json({
+    return res.json({
       ...order,
       subtotal: Number(order.subtotal),
       tax: Number(order.tax),
@@ -130,7 +130,7 @@ router.get("/:id", async (req, res) => {
     });
   } catch (err) {
     req.log.error({ err }, "Failed to get order");
-    res.status(500).json({ error: "Internal server error" });
+    return res.status(500).json({ error: "Internal server error" });
   }
 });
 

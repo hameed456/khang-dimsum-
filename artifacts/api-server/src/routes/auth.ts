@@ -50,13 +50,13 @@ router.post("/signup", async (req, res) => {
     const [user] = await db.insert(usersTable).values({ name, email, phone: phone ?? null, passwordHash }).returning();
 
     const token = signToken(user.id);
-    res.status(201).json({
+    return res.status(201).json({
       token,
       user: { id: user.id, name: user.name, email: user.email, phone: user.phone, createdAt: user.createdAt },
     });
   } catch (err) {
     req.log.error({ err }, "Failed to signup");
-    res.status(500).json({ error: "Internal server error" });
+    return res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -77,13 +77,13 @@ router.post("/login", async (req, res) => {
     if (!valid) return res.status(401).json({ error: "Invalid email or password" });
 
     const token = signToken(user.id);
-    res.json({
+    return res.json({
       token,
       user: { id: user.id, name: user.name, email: user.email, phone: user.phone, createdAt: user.createdAt },
     });
   } catch (err) {
     req.log.error({ err }, "Failed to login");
-    res.status(500).json({ error: "Internal server error" });
+    return res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -93,10 +93,10 @@ router.get("/profile", authMiddleware, async (req: any, res) => {
     const users = await db.select().from(usersTable).where(eq(usersTable.id, req.userId)).limit(1);
     if (!users.length) return res.status(404).json({ error: "User not found" });
     const u = users[0];
-    res.json({ id: u.id, name: u.name, email: u.email, phone: u.phone, createdAt: u.createdAt });
+    return res.json({ id: u.id, name: u.name, email: u.email, phone: u.phone, createdAt: u.createdAt });
   } catch (err) {
     req.log.error({ err }, "Failed to get profile");
-    res.status(500).json({ error: "Internal server error" });
+    return res.status(500).json({ error: "Internal server error" });
   }
 });
 

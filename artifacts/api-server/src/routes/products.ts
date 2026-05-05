@@ -48,7 +48,7 @@ router.get("/random/surprise", async (req, res) => {
     }
 
     const p = products[0];
-    res.json({
+    return res.json({
       ...p,
       price: Number(p.price),
       originalPrice: p.originalPrice ? Number(p.originalPrice) : undefined,
@@ -57,7 +57,7 @@ router.get("/random/surprise", async (req, res) => {
     });
   } catch (err) {
     req.log.error({ err }, "Failed to get surprise product");
-    res.status(500).json({ error: "Internal server error" });
+    return res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -115,7 +115,7 @@ router.get("/:id", async (req, res) => {
     if (!products.length) return res.status(404).json({ error: "Product not found" });
 
     const { product, categoryName } = products[0];
-    res.json({
+    return res.json({
       ...product,
       price: Number(product.price),
       originalPrice: product.originalPrice ? Number(product.originalPrice) : undefined,
@@ -125,7 +125,7 @@ router.get("/:id", async (req, res) => {
     });
   } catch (err) {
     req.log.error({ err }, "Failed to get product");
-    res.status(500).json({ error: "Internal server error" });
+    return res.status(500).json({ error: "Internal server error" });
   }
 });
 
