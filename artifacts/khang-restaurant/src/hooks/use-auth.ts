@@ -8,9 +8,18 @@ interface AuthState {
   isAuthenticated: boolean;
 }
 
+function safeParseUser(raw: string | null): any | null {
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
 export const useAuth = create<AuthState>((set) => ({
   token: typeof window !== 'undefined' ? localStorage.getItem('khang_token') : null,
-  user: typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('khang_user') || 'null') : null,
+  user: typeof window !== 'undefined' ? safeParseUser(localStorage.getItem('khang_user')) : null,
   isAuthenticated: typeof window !== 'undefined' ? !!localStorage.getItem('khang_token') : false,
   login: (token, user) => {
     localStorage.setItem('khang_token', token);

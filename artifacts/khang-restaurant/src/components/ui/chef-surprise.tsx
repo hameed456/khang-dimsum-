@@ -21,12 +21,16 @@ export function ChefSurprise() {
     setIsSpinning(true);
     setShowResult(false);
     setTrigger(prev => prev + 1);
-    refetch().then(() => {
-      setTimeout(() => {
+    refetch()
+      .then(() => {
+        setTimeout(() => {
+          setIsSpinning(false);
+          setShowResult(true);
+        }, 1000);
+      })
+      .catch(() => {
         setIsSpinning(false);
-        setShowResult(true);
-      }, 1000);
-    });
+      });
   };
 
   return (
